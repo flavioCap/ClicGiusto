@@ -60,4 +60,4 @@ Non diagnostico, non vende né consiglia farmaci, non confronta prezzi, non accu
 (la demo usa siti simulati `.demo`), nessun dato salvato. In caso di malessere: 112.
 
 ## Licenza
-CC BY-NC 4.0 – vedi `LICENSE`.
+MIT – vedi `LICENSE`. I dati in `src/data/` e `data/` vengono dagli open data del Ministero della Salute e di AIFA e restano soggetti ai termini dei loro editori.
