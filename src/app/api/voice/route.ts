@@ -35,7 +35,7 @@ const ASK: Record<string, { prompt: string; hints: string }> = {
   },
   farmaco: {
     prompt: "Dimmi il nome del farmaco, come è scritto sulla scatola. Parla dopo il bip.",
-    hints: "compresse, bustine, sciroppo, milligrammi",
+    hints: "compresse, bustine, sciroppo, milligrammi, Velunexa, Orevanta, Mirevia, Talvessa",
   },
   offerta: {
     prompt: "Raccontami cosa ti hanno offerto e come: per esempio, una telefonata, un messaggio o un annuncio. Parla dopo il bip.",

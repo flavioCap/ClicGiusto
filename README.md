@@ -26,10 +26,10 @@ challenge "Farmaci Online Sicuri: il clic giusto". Non commerciale.
 | Estensione Chrome | cartella `extension/` (Carica estensione non pacchettizzata) |
 
 ## Demo
-Siti simulati (regola 6 dell'hackathon: nessun sito reale viene accusato), con il farmaco inventato **Fluvenol**:
+Siti simulati (regola 6 dell'hackathon: nessun sito reale viene accusato) e farmaci inventati, con "PRODOTTO FITTIZIO" sulla scatola:
 - https://farmaciadelborgo-demo.vercel.app — farmacia autorizzata (voce simulata nell'elenco) → 🟢
 - https://superpillole24-demo.vercel.app — venditore non autorizzato, "senza ricetta", vendita in chat → 🔴
-- "Fluvenol" → 🟡 dipende dalla confezione · "Fluvenol Forte 400 mg" → 🔴 serve la ricetta · "AIC 099000011" → 🟢
+- Orevanta, Mirevia, Talvessa → 🟢 senza ricetta · Velunexa → 🔴 serve la ricetta
 
 Sorgenti in `demo-sites/` (pubblicati con `vercel deploy --prod` dalla cartella di ciascun sito).
 

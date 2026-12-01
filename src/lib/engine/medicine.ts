@@ -21,11 +21,23 @@ function toRegime(code: string | undefined): Regime | null {
 const nameKey = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
 
 /**
- * "Fluvenol": a medicine invented for the live demo (hackathon rule 6). It is not in AIFA's register
- * and every answer about it says so. 200 mg is without prescription, Forte 400 mg needs one.
+ * Medicines invented for the live demo (hackathon rule 6), printed as "PRODOTTO FITTIZIO" on their boxes.
+ * They are not in AIFA's register and every answer about them says so.
+ * Orevanta, Mirevia, Talvessa: without prescription. Velunexa: prescription only.
  */
-const DEMO_AIC: Record<string, string> = { "099000011": "s", "099000023": "r" };
-const DEMO_NAMES: Record<string, string> = { fluvenol: "rs", fluvenolforte: "r" };
+const DEMO_AIC: Record<string, string> = { "099000011": "s", "099000023": "r", "099000035": "s", "099000047": "s" };
+const DEMO_NAMES: Record<string, string> = { orevanta: "s", mirevia: "s", talvessa: "s", velunexa: "r" };
+
+/** "Velunexa compresse", "velo nexa", "talvesa": the demo name it most likely means. */
+function demoName(name: string): string | null {
+  const words = name.toLowerCase().split(/\s+/).filter(Boolean);
+  const tries = [nameKey(words.slice(0, 2).join("")), nameKey(words[0] ?? "")];
+  for (const t of tries) {
+    if (DEMO_NAMES[t]) return t;
+    for (const k of Object.keys(DEMO_NAMES)) if (t.length >= 6 && close(t, k, 2)) return k;
+  }
+  return null;
+}
 
 /** AIC codes are 9 digits, printed on every box as "A.I.C. n. 012345678". */
 export function findAicInText(text: string): string | null {
@@ -68,9 +80,8 @@ export function lookupMedicine(q: { aic?: string | null; name?: string | null; p
   if (aic && DEMO_AIC[aic]) return { regime: toRegime(DEMO_AIC[aic])!, via: "aic", demo: true };
 
   if (q.name) {
-    const words = q.name.split(/\s+/);
-    const demo = DEMO_NAMES[nameKey(words.slice(0, 2).join(""))] ?? DEMO_NAMES[nameKey(words[0] ?? "")];
-    if (demo) return { regime: toRegime(demo)!, via: "nome", demo: true };
+    const demo = demoName(q.name);
+    if (demo) return { regime: toRegime(DEMO_NAMES[demo])!, via: "nome", demo: true };
     const k = nameKey(q.name);
     if (NAMES[k]) return { regime: toRegime(NAMES[k])!, via: "nome" };
     // "Brand 500 mg compresse" → try the first word

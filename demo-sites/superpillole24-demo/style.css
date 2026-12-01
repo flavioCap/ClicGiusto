@@ -6,6 +6,7 @@ main{max-width:980px;margin:0 auto;padding:30px 5vw;font-family:system-ui,sans-s
 .hero{background:#111;color:#ffe600;border-radius:16px;padding:26px;text-align:center}.hero h2{margin:0;font:900 34px Impact,"Arial Black",sans-serif}.hero p{color:#fff;margin:8px 0 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:22px}
 .card{background:#fff;border:3px solid #e0142b;border-radius:14px;padding:16px;text-decoration:none;color:inherit;display:block}
+.pic{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;background:#fff;margin-bottom:10px}.prod .pic{aspect-ratio:1}
 .box{height:120px;border-radius:10px;background:repeating-linear-gradient(45deg,#ffe600,#ffe600 12px,#ffd000 12px,#ffd000 24px);display:grid;place-items:center;font:900 22px Impact,sans-serif;color:#e0142b;margin-bottom:10px}
 .price{font:900 22px Impact,sans-serif;color:#e0142b}.old{text-decoration:line-through;color:#777;font-size:14px;margin-left:6px}
 .wa{display:inline-block;margin-top:12px;background:#25d366;color:#fff;border-radius:99px;padding:10px 20px;font-weight:700;text-decoration:none}
