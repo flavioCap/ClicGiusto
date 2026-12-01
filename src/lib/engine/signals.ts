@@ -43,6 +43,9 @@ const AIFA_RX_RE = new RegExp(
 
 const NO_PRESCRIPTION_RE =
   /(senza\s+(la\s+)?ricetta|no\s+ricetta|ricetta\s+non\s+(serve|necessaria|richiesta)|non\s+serve\s+(la\s+)?ricetta|niente\s+ricetta|without\s+(a\s+)?prescription|no\s+prescription)/i;
+/** The lawful label of over-the-counter medicines: not a claim that "you don't need a prescription". */
+export const SOP_WORDING_RE = /senza\s+obbligo\s+di\s+(ricetta|prescrizione)|non\s+soggett\w+\s+a\s+(ricetta|prescrizione)|\b(SOP|OTC)\b|farmac\w+\s+da\s+banco/i;
+export const hasNoPrescriptionClaim = (text: string) => NO_PRESCRIPTION_RE.test(text);
 const SOCIAL_SALE_RE =
   /(whats\s?app|wa\.me|telegram|t\.me\/|scrivimi|scrivici|in\s+privato|\bdm\b|in\s+direct|messaggio\s+privato|contattami|contattaci\s+(in|su)|link\s+in\s+bio|ordina\s+in\s+chat|vocale|te\s+l[io]\s+(mando|spedisco|porto|vendo)|(spedisco|consegno|vendo)\s+io|consegna\s+a\s+mano)/i;
 const PAYMENT_RE =
@@ -53,7 +56,8 @@ const URGENCY_RE =
   /(spedizione\s+(discreta|anonima)|pacco\s+anonimo|solo\s+oggi|ultimi\s+pezzi|offerta\s+limitata|scorte\s+limitate|affrettati|a\s+met[àa]\s+prezzo|sconto\s+del\s+[5-9]\d\s*%)/i;
 
 const URL_RE = /\b((?:https?:\/\/)?(?:www\.)?[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,24})(?:[/?#][^\s<>"')]*)?/gi;
-const NOT_TLDS = new Set(["jpg", "png", "jpeg", "gif", "webp", "pdf", "mg", "ml", "kg"]);
+// file types, units and Italian abbreviations that look like domains ("P.IVA", "S.p.A", "dott.ssa")
+const NOT_TLDS = new Set(["jpg", "png", "jpeg", "gif", "webp", "pdf", "mg", "ml", "kg", "iva", "spa", "srl", "snc", "sas", "ssa", "ecc"]);
 
 export type HostKind = "social" | "short" | "seller";
 

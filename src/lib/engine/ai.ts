@@ -22,7 +22,7 @@ const Reading = z.object({
   testo_letto: z.string().describe("Il testo presente nel messaggio o nello screenshot, trascritto fedelmente (max 1200 caratteri)."),
   link: z.array(z.string()).describe("Tutti gli indirizzi web o nomi di siti visibili, così come scritti."),
   offre_farmaci_con_ricetta: z.boolean().describe("Viene offerto un medicinale che in Italia richiede la ricetta medica (anche se indicato con nome commerciale, soprannome o categoria)."),
-  dice_senza_ricetta: z.boolean().describe("Il messaggio dice che la ricetta non serve o propone di aggirarla."),
+  dice_senza_ricetta: z.boolean().describe("Il messaggio dice che la ricetta non serve per un medicinale che la richiede, o propone di aggirarla. NON conta la dicitura legale \"senza obbligo di ricetta\" (SOP/OTC, farmaci da banco) usata dalle farmacie."),
   vendita_tramite_social_o_chat: z.boolean().describe("La vendita avviene tramite social, chat, DM, WhatsApp, Telegram o contatto privato."),
   promesse_miracolose: z.boolean().describe("Promesse di risultati garantiti, immediati o miracolosi."),
   pagamenti_anomali: z.boolean().describe("Pagamenti in criptovalute, ricariche, gift card o a privati."),

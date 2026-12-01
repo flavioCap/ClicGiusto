@@ -4,7 +4,7 @@ import { demoProduct, isProductUrl, productRegime, readProductPage, regimeFromUr
 import { findAicInText, lookupMedicine } from "./medicine";
 import { lookupDomain, normalizeDomain } from "./registry";
 import { resolveShortLink } from "./resolve";
-import { classifyHost, detectSignals, extractDomains, mergeSignals } from "./signals";
+import { classifyHost, detectSignals, extractDomains, hasNoPrescriptionClaim, mergeSignals, SOP_WORDING_RE } from "./signals";
 import type { Check, CheckInput, CheckResult, Signals, Verdict } from "./types";
 
 export type { CheckInput, CheckResult } from "./types";
@@ -39,6 +39,15 @@ export async function runCheck(input: CheckInput): Promise<CheckResult> {
 
   const ruleSignals = detectSignals(fullText);
   const aiSignals = { ...(ai?.signals ?? {}) };
+  // "Senza obbligo di ricetta" is how pharmacies label over-the-counter medicines, not an illegal offer:
+  // keep the AI's "no prescription needed" flag only if the text really says so.
+  if (aiSignals.noPrescriptionClaim && SOP_WORDING_RE.test(fullText) && !hasNoPrescriptionClaim(fullText)) delete aiSignals.noPrescriptionClaim;
+  // The AI may guess that a name it does not know needs a prescription. If AIFA (or the demo list) says the
+  // medicine it read is without prescription, and the rules found nothing either, trust the register.
+  if (aiSignals.prescriptionOffered && !ruleSignals.prescriptionOffered && ai?.medicine.name) {
+    const known = lookupMedicine({ aic: ai.medicine.aic, name: ai.medicine.name, principle: ai.medicine.principle });
+    if (known?.regime === "senza-ricetta") delete aiSignals.prescriptionOffered;
+  }
   // A bare social link is never judged as a sale: we cannot open the post.
   if (ruleSignals.socialLinkOnly && !input.image) delete aiSignals.socialSale;
   const signals = mergeSignals(ruleSignals, aiSignals);
